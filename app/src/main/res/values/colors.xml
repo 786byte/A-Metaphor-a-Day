@@ -1,0 +1,9 @@
+<resources>
+    <color name="board">#1F3D30</color>
+    <color name="board_dark">#152B22</color>
+    <color name="board_card">#2B5240</color>
+    <color name="chalk">#F4F1E8</color>
+    <color name="chalk_dim">#B9C7BE</color>
+    <color name="chalk_yellow">#F6E7A1</color>
+    <color name="chalk_pink">#F5B8C4</color>
+</resources>

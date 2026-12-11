@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- a chalk sun: a small circle with rays -->
+    <path android:fillColor="#F6E7A1"
+        android:pathData="M54,44a10,10 0,1 1,0 20a10,10 0,1 1,0 -20z" />
+    <path android:strokeColor="#F4F1E8" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M54,30L54,37M54,71L54,78M30,54L37,54M71,54L78,54M37,37L42,42M66,66L71,71M71,37L66,42M42,66L37,71" />
+</vector>
