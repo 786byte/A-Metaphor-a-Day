@@ -15,15 +15,12 @@ import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
-import androidx.core.content.res.ResourcesCompat
 import kotlin.random.Random
 
 /** Draws a metaphor as a chalkboard image sized for the lock screen. */
 object LockScreenRenderer {
 
     private const val CHALK_WHITE = 0xFFF4F1E8.toInt()
-    private const val CHALK_YELLOW = 0xFFF6E7A1.toInt()
-    private const val CHALK_PINK = 0xFFF5B8C4.toInt()
 
     fun render(context: Context, index: Int, width: Int, height: Int): Bitmap {
         val m = Metaphors.all[index]
@@ -33,11 +30,7 @@ object LockScreenRenderer {
 
         drawBoard(canvas, width, height, rnd)
 
-        val bangla = ResourcesCompat.getFont(context, R.font.noto_sans_bengali)
-            ?: Typeface.DEFAULT
         val hand = Typeface.create("casual", Typeface.BOLD)
-        val body = Typeface.create("sans-serif", Typeface.NORMAL)
-        val label = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 
         // Text is drawn on its own layer so it can be "dusted" like chalk.
         val textLayer = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
@@ -52,7 +45,7 @@ object LockScreenRenderer {
         var blocks: List<Block>
         var total: Float
         while (true) {
-            blocks = buildBlocks(m, index, scale, contentW, hand, body, label, bangla)
+            blocks = buildBlocks(m, scale, contentW, hand)
             total = blocks.sumOf { (it.height + it.gapAfter).toDouble() }.toFloat()
             if (total <= bottom - top || scale < 0.5f) break
             scale *= 0.93f
@@ -175,26 +168,9 @@ object LockScreenRenderer {
             letterSpacing = tracking
         }
 
-    private fun buildBlocks(
-        m: Metaphor, index: Int, s: Float, w: Int,
-        hand: Typeface, body: Typeface, label: Typeface, bangla: Typeface,
-    ): List<Block> {
-        val center = Layout.Alignment.ALIGN_CENTER
-        return listOf(
-            TextBlock(
-                "AURA DAILY  ·  DAY ${index + 1} OF ${Metaphors.count}",
-                paint(label, 30f * s, CHALK_WHITE, 0.18f).apply { alpha = 170 },
-                w, center, 34f * s,
-            ),
-            TextBlock(m.title, paint(hand, 78f * s, CHALK_WHITE), w, center, 22f * s, 1.05f),
-            Squiggle(s, 34f * s),
-            TextBlock(m.meaning, paint(body, 42f * s, CHALK_WHITE), w, center, 40f * s),
-            TextBlock(m.bangla, paint(bangla, 46f * s, CHALK_YELLOW), w, center, 60f * s, 1.25f),
-            TextBlock(
-                "TRY THIS IN CLASS",
-                paint(label, 30f * s, CHALK_PINK, 0.18f), w, center, 14f * s,
-            ),
-            TextBlock(m.tip, paint(body, 38f * s, CHALK_WHITE).apply { alpha = 235 }, w, center, 0f),
-        )
-    }
+    // The lock screen shows only the metaphor itself, large and centred.
+    private fun buildBlocks(m: Metaphor, s: Float, w: Int, hand: Typeface): List<Block> = listOf(
+        TextBlock(m.title, paint(hand, 96f * s, CHALK_WHITE), w, Layout.Alignment.ALIGN_CENTER, 30f * s, 1.08f),
+        Squiggle(s, 0f),
+    )
 }
