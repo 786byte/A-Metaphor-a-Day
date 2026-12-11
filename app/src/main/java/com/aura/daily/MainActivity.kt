@@ -1,5 +1,7 @@
 package com.aura.daily
 
+import android.app.WallpaperManager
+import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ProgressBar
@@ -90,14 +92,34 @@ class MainActivity : AppCompatActivity() {
             val ok = WallpaperSetter.applyToday(applicationContext, force)
             runOnUiThread {
                 if (isFinishing) return@runOnUiThread
-                status.text = if (ok) "Lock screen shows today's metaphor. Next change: 6:00 AM."
-                else "Couldn't set the lock screen wallpaper on this device."
+                status.text = (if (ok) "Lock screen wallpaper set. Next change: 6:00 AM."
+                else "Couldn't set the lock screen wallpaper on this device.") +
+                    "\n\n" + wallpaperDiagnostics()
                 if (force) Toast.makeText(
                     this, if (ok) "Lock screen updated" else "Lock screen update failed",
                     Toast.LENGTH_SHORT,
                 ).show()
             }
         }
+    }
+
+    /** What the phone reports about its wallpapers, to help explain odd lock screens. */
+    private fun wallpaperDiagnostics(): String {
+        val wm = WallpaperManager.getInstance(this)
+        val homeLive = wm.wallpaperInfo
+        val lines = mutableListOf<String>()
+        lines += "Home wallpaper: " + (homeLive?.let { "live (${it.packageName})" } ?: "still image")
+        if (Build.VERSION.SDK_INT >= 34) {
+            val lockLive = wm.getWallpaperInfo(WallpaperManager.FLAG_LOCK)
+            lines += "Lock wallpaper: " + (lockLive?.let { "live (${it.packageName})" } ?: "still image")
+        }
+        lines += "Lock image id: ${wm.getWallpaperId(WallpaperManager.FLAG_LOCK)}"
+        if (homeLive != null) {
+            lines += "Your home screen uses a live wallpaper. On some phones (e.g. Motorola) " +
+                "it keeps covering the lock screen. Set a still picture as the home wallpaper, " +
+                "then tap the button above again."
+        }
+        return lines.joinToString("\n")
     }
 
     override fun onDestroy() {
