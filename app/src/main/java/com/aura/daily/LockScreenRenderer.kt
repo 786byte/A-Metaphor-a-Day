@@ -112,7 +112,6 @@ object LockScreenRenderer {
             if (m.arabic.isNotBlank()) {
                 val ar = when (m.category) {
                     Category.QURAN -> "﴿ ${m.arabic} ﴾"
-                    Category.HADITH -> "« ${m.arabic} »"
                     else -> m.arabic
                 }
                 out += TextBlock(

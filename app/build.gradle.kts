@@ -58,4 +58,5 @@ dependencies {
     // Only for the CI preview test that renders sample lock screens to PNG.
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.13")
+    testImplementation("androidx.work:work-testing:2.9.1")
 }

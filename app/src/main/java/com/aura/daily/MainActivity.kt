@@ -159,7 +159,6 @@ class MainActivity : AppCompatActivity() {
         arabic.visibility = if (m.arabic.isBlank()) View.GONE else View.VISIBLE
         arabic.text = when (m.category) {
             Category.QURAN -> "﴿ ${m.arabic} ﴾"
-            Category.HADITH -> "« ${m.arabic} »"
             else -> m.arabic
         }
         title.text = m.title

@@ -29,7 +29,7 @@ jobs:
       # Renders sample lock screens to PNG (for checking the designs); never blocks the APK.
       - name: Render lock screen previews
         continue-on-error: true
-        run: ./gradlew --no-daemon testDebugUnitTest --tests com.aura.daily.RenderPreviewTest
+        run: ./gradlew --no-daemon testDebugUnitTest --tests "com.aura.daily.*"
 
       - name: Upload previews
         if: always()
