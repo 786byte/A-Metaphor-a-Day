@@ -233,15 +233,15 @@ object LockScreenRenderer {
 
     // ------------------------------------------------------------ backgrounds
 
-    private fun drawBackground(c: Canvas, style: Library.Style, w: Int, h: Int, rnd: Random) {
-        val t = style.theme
+    private fun drawBackground(c: Canvas, look: Library.Style, w: Int, h: Int, rnd: Random) {
+        val t = look.theme
         val wf = w.toFloat()
         val hf = h.toFloat()
         val s = w / 1080f
 
-        val photo = style.photo
+        val photo = look.photo
         if (photo != null && drawPhoto(c, photo, w, h)) {
-            val shade = Paint().apply { color = Color.argb(style.darkenPercent * 255 / 100, 0, 0, 0) }
+            val shade = Paint().apply { color = Color.argb(look.darkenPercent * 255 / 100, 0, 0, 0) }
             c.drawRect(0f, 0f, wf, hf, shade)
             return
         }
