@@ -9,7 +9,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** Renders sample lock screens to app/build/previews/*.png so they can be checked by eye in CI. */
+/** Renders sample lock screens to PNG files in app/build/previews so they can be checked by eye in CI. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34])
