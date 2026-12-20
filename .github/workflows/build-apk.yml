@@ -52,7 +52,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --cleanup-tag --yes || true
-          gh release create latest AuraDaily.apk \
+          assets="AuraDaily.apk"
+          if ls app/build/previews/*.png >/dev/null 2>&1; then
+            (cd app/build/previews && zip -q ../../../lock-screen-previews.zip *.png)
+            assets="$assets lock-screen-previews.zip"
+          fi
+          gh release create latest $assets \
             --target "$GITHUB_SHA" \
             --title "Aura Daily (latest build)" \
             --notes "Built from ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7}. Download AuraDaily.apk on your phone and open it to install."
