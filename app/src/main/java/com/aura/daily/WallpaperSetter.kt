@@ -14,20 +14,20 @@ object WallpaperSetter {
      * Returns true if the wallpaper was set (or was already set today).
      */
     fun applyToday(context: Context, force: Boolean): Boolean {
-        val prefs = AuraPrefs(context)
-        val today = prefs.today()
-        if (!force && prefs.lastSetDay == today) return true
-        val ok = apply(context, prefs.todayIndex())
-        if (ok) prefs.lastSetDay = today
+        val lib = Library(context)
+        val today = lib.today()
+        if (!force && lib.lastSetDay == today) return true
+        val ok = apply(context, lib.todayMetaphor())
+        if (ok) lib.lastSetDay = today
         return ok
     }
 
-    fun apply(context: Context, index: Int): Boolean {
+    fun apply(context: Context, m: Metaphor): Boolean {
         val wm = WallpaperManager.getInstance(context)
         if (!wm.isWallpaperSupported || !wm.isSetWallpaperAllowed) return false
 
         val (w, h) = screenSize(context)
-        val bmp = LockScreenRenderer.render(context, index, w, h)
+        val bmp = LockScreenRenderer.render(context, m, w, h)
         return try {
             wm.setBitmap(bmp, null, true, WallpaperManager.FLAG_LOCK) != 0
         } catch (e: Exception) {
@@ -38,7 +38,7 @@ object WallpaperSetter {
     }
 
     @Suppress("DEPRECATION")
-    private fun screenSize(context: Context): Pair<Int, Int> {
+    fun screenSize(context: Context): Pair<Int, Int> {
         val dm = DisplayMetrics()
         val display = context.getSystemService(DisplayManager::class.java)
             ?.getDisplay(Display.DEFAULT_DISPLAY)

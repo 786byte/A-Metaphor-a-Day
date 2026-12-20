@@ -6,13 +6,38 @@
         <item name="android:windowBackground">@color/board</item>
         <item name="android:statusBarColor">@color/board_dark</item>
         <item name="android:navigationBarColor">@color/board</item>
+        <item name="android:textColorPrimary">@color/chalk</item>
+        <item name="android:textColorSecondary">@color/chalk_dim</item>
     </style>
 
     <style name="ChalkButton" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:background">@drawable/btn_chalk</item>
         <item name="android:textColor">@color/chalk</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <style name="SectionHeader">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">26dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textColor">@color/chalk_yellow</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Field">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textColor">@color/chalk</item>
+        <item name="android:textColorHint">#88B9C7BE</item>
+        <item name="android:backgroundTint">@color/chalk_dim</item>
+        <item name="android:textSize">16sp</item>
     </style>
 </resources>

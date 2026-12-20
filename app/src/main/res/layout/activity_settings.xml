@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="casual"
+            android:text="Settings"
+            android:textColor="@color/chalk"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView style="@style/SectionHeader" android:text="LOCK SCREEN TEXT" />
+        <RadioGroup
+            android:id="@+id/textMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton
+                android:id="@+id/modeTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/chalk_yellow"
+                android:text="Metaphor only (Arabic ones also show the Arabic text)"
+                android:textColor="@color/chalk" />
+            <RadioButton
+                android:id="@+id/modeBangla"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/chalk_yellow"
+                android:text="Metaphor + Bangla line"
+                android:textColor="@color/chalk" />
+            <RadioButton
+                android:id="@+id/modeFull"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/chalk_yellow"
+                android:text="Everything (meaning and tip too)"
+                android:textColor="@color/chalk" />
+        </RadioGroup>
+
+        <!-- The two background sections are added here in code. -->
+        <LinearLayout
+            android:id="@+id/bgSections"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView style="@style/SectionHeader" android:text="DAILY ROTATION" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Which metaphors take turns, one per day. Days you plan yourself always win."
+            android:textColor="@color/chalk_dim"
+            android:textSize="13sp" />
+        <LinearLayout
+            android:id="@+id/categoryBoxes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <CheckBox
+            android:id="@+id/mix"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:buttonTint="@color/chalk_yellow"
+            android:text="Mix categories day by day (Teaching, Quran, Hadith, …)"
+            android:textColor="@color/chalk" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="24dp"
+            android:text="Changes are applied to your lock screen when you leave this page."
+            android:textColor="@color/chalk_dim"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

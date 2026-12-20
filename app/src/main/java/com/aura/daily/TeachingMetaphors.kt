@@ -1,14 +1,8 @@
 package com.aura.daily
 
-data class Metaphor(
-    val title: String,
-    val meaning: String,
-    val bangla: String,
-    val tip: String,
-)
-
-object Metaphors {
-    val all: List<Metaphor> = listOf(
+/** The original teaching-presence metaphors (ids t1, t2, ...). */
+object TeachingMetaphors {
+    val list: List<Metaphor> = listOf(
         Metaphor(
             "Be the lighthouse, not the storm",
             "Be the steady light students steer by, not the weather they have to survive.",
@@ -189,7 +183,66 @@ object Metaphors {
             "গাছ দেখা দেওয়ার আগেই শিকড় মাটির গভীরে যায়।",
             "Notice one small sign of progress in a struggling student, and tell them.",
         ),
+        // ---- added later ----
+        Metaphor(
+            "A compass doesn't shout north",
+            "Good direction is quiet and constant. Students find their way by what never changes in you.",
+            "কম্পাস চিৎকার করে না, তবু সবসময় উত্তর দেখায়।",
+            "Write today's goal on the board before class and point to it, without comment, whenever focus drifts.",
+        ),
+        Metaphor(
+            "The conductor's baton barely moves",
+            "Small, precise gestures can lead a whole orchestra.",
+            "ছোট্ট একটি ছড়ির ইশারায় পুরো অর্কেস্ট্রা চলে।",
+            "Choose one silent hand signal for \"eyes on me\" and use it instead of your voice today.",
+        ),
+        Metaphor(
+            "Be the riverbank, not the flood",
+            "Structure doesn't block students' energy. It gives it a direction.",
+            "বন্যা নয়, নদীর পাড় হও — শক্তিকে পথ দেখাও।",
+            "Give clear start and stop times for every activity today, and keep them.",
+        ),
+        Metaphor(
+            "The potter's hands are patient",
+            "Steady, gentle pressure shapes more than force ever can.",
+            "কুমারের হাত ধৈর্যশীল — আলতো চাপেই মাটি রূপ নেয়।",
+            "Correct one habit today with a quiet reminder, and plan to repeat it calmly all week.",
+        ),
+        Metaphor(
+            "Be the bridge, not the gate",
+            "Your job is to connect students to ideas, not stand between them.",
+            "দরজা নয়, সেতু হও — শিক্ষার্থীকে জ্ঞানের সাথে যুক্ত করো।",
+            "Link today's topic to something from your students' own lives in the first two minutes.",
+        ),
+        Metaphor(
+            "Footprints teach more than signposts",
+            "Students follow what you do more than what you say.",
+            "পথনির্দেশের চেয়ে পায়ের ছাপ বেশি শেখায়।",
+            "Model the task yourself, out loud, before asking students to try it.",
+        ),
+        Metaphor(
+            "Rain falls on every field",
+            "Attention, warmth and high expectations belong to every student, not just the eager ones.",
+            "বৃষ্টি প্রতিটি মাঠেই পড়ে — কাউকে বাদ দেয় না।",
+            "Call on three students today who usually stay quiet, with an easy first question.",
+        ),
+        Metaphor(
+            "The kite rises against the wind",
+            "The right amount of challenge is what lifts students up.",
+            "ঘুড়ি বাতাসের বিপরীতেই উপরে ওঠে।",
+            "Add one stretch question at the end of today's task for those who finish early.",
+        ),
+        Metaphor(
+            "A full cup can't receive",
+            "Listen first. A teacher who only talks has no room to learn about the class.",
+            "ভরা পেয়ালায় আর কিছু ধরে না — আগে শোনো।",
+            "Ask one open question today and listen to three answers before you speak.",
+        ),
+        Metaphor(
+            "The farmer doesn't pull the sprout",
+            "Pulling a seedling doesn't make it grow faster. Learning has its own pace.",
+            "কৃষক চারা টেনে বড় করে না — সময় দিতে হয়।",
+            "Let a student finish working something out today, even if it takes longer than you'd like.",
+        ),
     )
-
-    val count: Int get() = all.size
 }

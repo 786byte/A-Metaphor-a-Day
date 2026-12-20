@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="casual"
+            android:text="My metaphor"
+            android:textColor="@color/chalk"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Only the metaphor is required. Everything else is optional."
+            android:textColor="@color/chalk_dim"
+            android:textSize="13sp" />
+
+        <TextView style="@style/SectionHeader" android:text="METAPHOR *" />
+        <EditText
+            android:id="@+id/fTitle"
+            style="@style/Field"
+            android:hint="e.g. Be the lighthouse, not the storm"
+            android:inputType="textCapSentences|textMultiLine" />
+
+        <TextView style="@style/SectionHeader" android:text="MEANING (ENGLISH)" />
+        <EditText
+            android:id="@+id/fMeaning"
+            style="@style/Field"
+            android:hint="What it means for your teaching"
+            android:inputType="textCapSentences|textMultiLine" />
+
+        <TextView style="@style/SectionHeader" android:text="BANGLA LINE" />
+        <EditText
+            android:id="@+id/fBangla"
+            style="@style/Field"
+            android:hint="বাংলায় এক লাইন"
+            android:inputType="textMultiLine" />
+
+        <TextView style="@style/SectionHeader" android:text="TRY THIS IN CLASS" />
+        <EditText
+            android:id="@+id/fTip"
+            style="@style/Field"
+            android:hint="One small action for today"
+            android:inputType="textCapSentences|textMultiLine" />
+
+        <TextView style="@style/SectionHeader" android:text="ARABIC TEXT (QURAN / HADITH / DU'A)" />
+        <EditText
+            android:id="@+id/fArabic"
+            style="@style/Field"
+            android:gravity="end"
+            android:hint="النص العربي"
+            android:inputType="textMultiLine"
+            android:textDirection="rtl"
+            android:textSize="22sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="With Arabic text it gets the Arabic (Quran &amp; Hadith) background."
+            android:textColor="@color/chalk_dim"
+            android:textSize="12sp" />
+
+        <TextView style="@style/SectionHeader" android:text="REFERENCE" />
+        <EditText
+            android:id="@+id/fReference"
+            style="@style/Field"
+            android:hint="e.g. Quran 2:286 or Sahih Muslim 2594"
+            android:inputType="textCapWords" />
+
+        <TextView style="@style/SectionHeader" android:text="BACKGROUND" />
+        <Spinner
+            android:id="@+id/fBackground"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/chalk_dim" />
+
+        <CheckBox
+            android:id="@+id/fShowToday"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:buttonTint="@color/chalk_yellow"
+            android:text="Show it on my lock screen today"
+            android:textColor="@color/chalk"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/saveBtn"
+            style="@style/ChalkButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/btn_primary"
+            android:text="Save"
+            android:textColor="@color/board_dark"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/deleteBtn"
+            style="@style/ChalkButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="24dp"
+            android:text="Delete"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
